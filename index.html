@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Mhd Rafly</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    /* Pola kontur topografi gelap */
+    .topo-dark {
+      background-color: #060a13;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 35%, rgba(239, 68, 68, 0.10), transparent 45%),
+        repeating-radial-gradient(circle at 15% 85%, rgba(255,255,255,0.035) 0, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 28px),
+        repeating-radial-gradient(circle at 85% 20%, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 34px);
+    }
+
+    /* Pola kontur topografi terang */
+    .topo-light {
+      background-color: #f8fafc;
+      background-image:
+        repeating-radial-gradient(circle at 10% 20%, rgba(15,23,42,0.035) 0, rgba(15,23,42,0.035) 1px, transparent 1px, transparent 30px),
+        repeating-radial-gradient(circle at 90% 70%, rgba(37,99,235,0.04) 0, rgba(37,99,235,0.04) 1px, transparent 1px, transparent 36px);
+    }
+
+    /* Maskot kecil mengambang di atas navbar */
+    @keyframes ghostFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .ghost-bob {
+      animation: ghostFloat 2.4s ease-in-out infinite;
+    }
+
+    /* Spotlight reveal Spiderman mengikuti kursor / sentuhan */
+    #spiderReveal {
+      --mx: 50%;
+      --my: 50%;
+      --r: 0px;
+      -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 68%, transparent 100%);
+      mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 68%, transparent 100%);
+      transition: opacity 0.2s ease;
+    }
+
+    /* Kartu folder dengan dokumen naik saat hover */
+    .folder-card {
+      position: relative;
+      border-radius: 0 18px 18px 18px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.35s ease;
+    }
+    .folder-card:hover {
+      transform: translateY(-4px);
+    }
+    .folder-card::before {
+      content: "";
+      position: absolute;
+      top: -14px;
+      left: 0;
+      width: 44%;
+      height: 16px;
+      background: #161c2c;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-left: 1px solid rgba(255,255,255,0.08);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      transition: background-color 0.25s ease;
+    }
+    .folder-card:hover::before {
+      background: #1c2438;
+    }
+    .folder-doc {
+      transition: transform 0.3s ease;
+    }
+    .folder-card:hover .folder-doc-1 { transform: translateY(-8px) rotate(-3deg); }
+    .folder-card:hover .folder-doc-2 { transform: translateY(-12px) rotate(0deg); }
+    .folder-card:hover .folder-doc-3 { transform: translateY(-8px) rotate(3deg); }
+
+    /* ANIMASI KUCING IDLE (LUSHKAA) */
+    @keyframes catBreathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-2.5px) scaleY(1.025); }
+    }
+    @keyframes catTailWag {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes catBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+    @keyframes catEarLeft {
+      0%, 70%, 76%, 100% { transform: rotate(0deg); }
+      73% { transform: rotate(-9deg); }
+    }
+    @keyframes catEarRight {
+      0%, 30%, 36%, 100% { transform: rotate(0deg); }
+      33% { transform: rotate(9deg); }
+    }
+    @keyframes zzzFloat {
+      0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+      50% { opacity: 0.85; transform: translate(4px, -6px) scale(1); }
+      100% { opacity: 0; transform: translate(8px, -16px) scale(1.1); }
+    }
+
+    .cat-body-idle {
+      transform-origin: 100px 145px;
+      animation: catBreathe 3.2s ease-in-out infinite;
+    }
+    .cat-tail {
+      transform-origin: 126px 132px;
+      animation: catTailWag 2.8s ease-in-out infinite;
+    }
+    .cat-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: catBlink 4.6s infinite;
+    }
+    .cat-ear-l {
+      transform-origin: 76px 64px;
+      animation: catEarLeft 5.5s ease-in-out infinite;
+    }
+    .cat-ear-r {
+      transform-origin: 124px 64px;
+      animation: catEarRight 6.2s ease-in-out infinite;
+    }
+    .cat-zzz-1 {
+      animation: zzzFloat 3s ease-in-out infinite;
+    }
+    .cat-zzz-2 {
+      animation: zzzFloat 3s ease-in-out 1.5s infinite;
+    }
+
+    /* FLOATING TECH STACK ORBIT ANIMATION */
+    @keyframes techFloatA {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    @keyframes techFloatB {
+      0%, 100% { transform: translateY(-5px) rotate(1.5deg); }
+      50% { transform: translateY(5px) rotate(-1.5deg); }
+    }
+    @keyframes orbitPulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.12); opacity: 0.88; }
+    }
+
+    .tech-float-1 { animation: techFloatA 3.4s ease-in-out infinite; }
+    .tech-float-2 { animation: techFloatB 3.8s ease-in-out 0.4s infinite; }
+    .tech-float-3 { animation: techFloatA 4.1s ease-in-out 0.8s infinite; }
+    .tech-float-4 { animation: techFloatB 3.6s ease-in-out 1.2s infinite; }
+    .tech-float-5 { animation: techFloatA 4.3s ease-in-out 1.6s infinite; }
+    .tech-float-6 { animation: techFloatB 3.9s ease-in-out 2s infinite; }
+    .orbit-ring-pulse { animation: orbitPulse 3.6s ease-in-out infinite; }
+
+    /* SOSIAL MEDIA CARD + POP-UP HOVER ANIMATION */
+    .social-card {
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.25s ease;
+    }
+    .social-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.14);
+    }
+    .social-popup {
+      opacity: 0;
+      transform: translateY(8px) scale(0.86);
+      transition: opacity 0.25s ease,
+                  transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .social-card:hover .social-popup {
+      opacity: 1;
+      transform: translateY(-4px) scale(1);
+    }
+    .social-icon-box {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .social-card:hover .social-icon-box {
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    /* SCROLL FADE-IN & FADE-OUT */
+    .page-section {
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-section.section-faded-out {
+      opacity: 0.45;
+      transform: translateY(10px) scale(0.994);
+    }
+    .page-section.section-entering {
+      animation: sectionFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sectionFadeIn {
+      0% {
+        opacity: 0.35;
+        transform: translateY(16px) scale(0.992);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .scroll-fade-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-fade-item.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .scroll-fade-item.out-view-top {
+      opacity: 0.25;
+      transform: translateY(-12px);
+    }
+  </style>
+</head>
+<body class="bg-[#060a13] text-slate-100">
+
+  <!-- FLOATING PILL NAVBAR + MASKOT HANTU PUTIH -->
+  <header class="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-fit">
+    <nav class="relative flex items-center justify-center gap-0.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-slate-900/90 backdrop-blur-md border border-white/15 shadow-2xl">
+      <div id="navMascot" class="pointer-events-none absolute -top-6 sm:-top-7 left-6 transition-all duration-500 ease-out flex flex-col items-center">
+        <div class="ghost-bob w-6 h-5 sm:w-7 sm:h-6 rounded-t-full bg-white text-slate-900 flex items-center justify-center text-[9px] sm:text-[10px] font-black shadow-md relative">
+          <span>• •</span>
+          <span class="absolute -bottom-1 left-0 right-0 flex justify-around px-0.5">
+            <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 bg-white rotate-45"></span>
+            <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 bg-white rotate-45"></span>
+            <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 bg-white rotate-45"></span>
+          </span>
+        </div>
+      </div>
+
+      <a href="#home" data-nav="home" class="nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-semibold bg-blue-600 text-white whitespace-nowrap transition-all duration-300">Home</a>
+      <a href="#about" data-nav="about" class="nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all duration-300">About</a>
+      <a href="#cv" data-nav="cv" class="nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all duration-300">CV</a>
+      <a href="#portfolio" data-nav="portfolio" class="nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all duration-300">Portfolio</a>
+      <a href="#contact" data-nav="contact" class="nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all duration-300">Contact</a>
+    </nav>
+  </header>
+
+  <!-- BAGIAN GELAP: HERO + ABOUT + FOLDER PROJECT -->
+  <div class="topo-dark">
+    <!-- HERO SECTION -->
+    <section id="home" class="page-section relative min-h-[72vh] sm:min-h-[78vh] flex items-center justify-center px-4 sm:px-6 pt-24 pb-12 sm:pb-16 overflow-hidden">
+      <img
+        id="heroBg"
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80"
+        alt="Hero Background"
+        class="absolute inset-0 w-full h-full object-cover opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#060a13]/70 via-[#060a13]/50 to-[#060a13]"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center scroll-fade-item">
+        <p id="heroBadge" class="inline-block px-3.5 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wider uppercase bg-blue-500/15 text-blue-300 border border-blue-400/20 mb-4 sm:mb-5"></p>
+        <h1 id="heroTitle" class="text-3xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white drop-shadow"></h1>
+        <p id="heroSubtitle" class="mt-3 sm:mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto"></p>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="page-section max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="text-center mb-10 sm:mb-12 scroll-fade-item">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white">About <span class="text-blue-400">Me</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Kiri: Sapaan & Tombol -->
+        <div class="lg:col-span-4 space-y-4 sm:space-y-5 text-center lg:text-left scroll-fade-item">
+          <p class="text-xl sm:text-3xl font-bold text-blue-400">Hi, I'm</p>
+          <h3 id="aboutName" class="text-3xl sm:text-5xl font-extrabold text-white leading-tight"></h3>
+          <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1 sm:pt-2">
+            <a href="#cv" data-smooth-link class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition shadow-lg shadow-blue-600/25">
+              View CV
+            </a>
+            <a href="#portfolio" data-smooth-link class="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/15 transition">
+              View Projects
+            </a>
+          </div>
+        </div>
+
+        <!-- Tengah: Foto Profil + Efek Kursor Spider-Man -->
+        <div class="lg:col-span-4 flex flex-col items-center scroll-fade-item">
+          <div id="portraitContainer" class="relative w-60 sm:w-72 h-72 sm:h-96 rounded-2xl overflow-hidden bg-slate-900 border border-white/15 shadow-2xl select-none cursor-crosshair">
+            <img
+              id="profilePhoto"
+              src=""
+              alt="Mhd Rafly"
+              class="w-full h-full object-cover"
+            />
+
+            <div id="spiderReveal" class="pointer-events-none absolute inset-0 opacity-0">
+              <img
+                id="spiderSuitPhoto"
+                src=""
+                alt="Spider-Man Suit"
+                class="w-full h-full object-cover"
+              />
+              <svg viewBox="0 0 300 400" class="absolute inset-0 w-full h-full mix-blend-multiply opacity-85" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="spideyRed" cx="50%" cy="42%" r="65%">
+                    <stop offset="0%" stop-color="#ef4444" />
+                    <stop offset="65%" stop-color="#b91c1c" />
+                    <stop offset="100%" stop-color="#1e3a8a" />
+                  </radialGradient>
+                </defs>
+                <rect width="300" height="400" fill="url(#spideyRed)" />
+                <g stroke="#0f172a" stroke-width="2" fill="none" opacity="0.65">
+                  <line x1="150" y1="155" x2="150" y2="0" />
+                  <line x1="150" y1="155" x2="300" y2="40" />
+                  <line x1="150" y1="155" x2="300" y2="170" />
+                  <line x1="150" y1="155" x2="280" y2="360" />
+                  <line x1="150" y1="155" x2="150" y2="400" />
+                  <line x1="150" y1="155" x2="20" y2="360" />
+                  <line x1="150" y1="155" x2="0" y2="170" />
+                  <line x1="150" y1="155" x2="0" y2="40" />
+                  <circle cx="150" cy="155" r="45" />
+                  <circle cx="150" cy="155" r="90" />
+                  <circle cx="150" cy="155" r="140" />
+                  <circle cx="150" cy="155" r="195" />
+                </g>
+                <path d="M82 142 C102 124, 132 134, 138 158 C120 166, 94 162, 82 142 Z" fill="#ffffff" stroke="#090d16" stroke-width="6" />
+                <path d="M218 142 C198 124, 168 134, 162 158 C180 166, 206 162, 218 142 Z" fill="#ffffff" stroke="#090d16" stroke-width="6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Bio -->
+        <div class="lg:col-span-4 scroll-fade-item">
+          <p id="aboutBio" class="text-slate-300 text-sm sm:text-base leading-relaxed text-center lg:text-left"></p>
+        </div>
+      </div>
+
+      <!-- EDUCATION & EXPERIENCE -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mt-14 sm:mt-20">
+        <div class="rounded-2xl bg-[#101624]/90 border border-white/10 p-5 sm:p-8 scroll-fade-item">
+          <h3 class="text-lg sm:text-xl font-bold text-white mb-5 sm:mb-6">Education</h3>
+          <div id="educationList" class="space-y-3 sm:space-y-4"></div>
+        </div>
+
+        <div class="rounded-2xl bg-[#101624]/90 border border-white/10 p-5 sm:p-8 scroll-fade-item">
+          <h3 class="text-lg sm:text-xl font-bold text-white mb-5 sm:mb-6">Experience</h3>
+          <div id="experienceList" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- BARIS FOLDER: KIRI FOLDER 1, TENGAH KUCING IDLE (LUSHKAA), KANAN FOLDER 2 -->
+      <div class="mt-14 sm:mt-24 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div id="folderLeft" class="lg:col-span-4 scroll-fade-item"></div>
+
+        <!-- Tengah: Animasi Kucing Idle (lushkaa) -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center py-1 sm:py-2 select-none group scroll-fade-item">
+          <div class="relative w-44 h-40 sm:w-48 sm:h-44 flex items-center justify-center">
+            <div class="absolute bottom-3 w-28 sm:w-32 h-5 rounded-full bg-blue-500/20 blur-md group-hover:bg-blue-400/35 transition"></div>
+
+            <svg viewBox="0 0 200 175" class="w-40 h-36 sm:w-44 sm:h-40 overflow-visible drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] cursor-pointer transition-transform duration-300 group-hover:scale-105">
+              <text x="142" y="46" fill="#93c5fd" font-size="12" font-weight="800" class="cat-zzz-1">z</text>
+              <text x="152" y="34" fill="#60a5fa" font-size="14" font-weight="800" class="cat-zzz-2">Z</text>
+
+              <path
+                d="M126 132 C152 132, 166 112, 158 92 C154 82, 144 84, 147 94 C151 106, 141 118, 124 120"
+                fill="none"
+                stroke="#1e293b"
+                stroke-width="11"
+                stroke-linecap="round"
+                class="cat-tail"
+              />
+              <path
+                d="M126 132 C152 132, 166 112, 158 92 C154 82, 144 84, 147 94 C151 106, 141 118, 124 120"
+                fill="none"
+                stroke="#334155"
+                stroke-width="6"
+                stroke-linecap="round"
+                class="cat-tail"
+              />
+
+              <g class="cat-body-idle">
+                <ellipse cx="100" cy="118" rx="34" ry="30" fill="#1e293b" stroke="#334155" stroke-width="2" />
+                <ellipse cx="100" cy="118" rx="16" ry="20" fill="#e2e8f0" />
+
+                <g class="cat-ear-l">
+                  <polygon points="66,68 72,38 92,58" fill="#1e293b" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+                  <polygon points="71,64 74,45 87,58" fill="#f472b6" opacity="0.75" />
+                </g>
+
+                <g class="cat-ear-r">
+                  <polygon points="134,68 128,38 108,58" fill="#1e293b" stroke="#334155" stroke-width="2" stroke-linejoin="round" />
+                  <polygon points="129,64 126,45 113,58" fill="#f472b6" opacity="0.75" />
+                </g>
+
+                <ellipse cx="100" cy="76" rx="36" ry="29" fill="#1e293b" stroke="#334155" stroke-width="2" />
+
+                <path d="M76 99 Q100 108 124 99" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+                <circle cx="100" cy="105" r="4.5" fill="#fbbf24" stroke="#b45309" stroke-width="1.2" />
+
+                <g class="cat-eye">
+                  <ellipse cx="86" cy="75" rx="5.5" ry="6.5" fill="#38bdf8" />
+                  <ellipse cx="86" cy="75" rx="2.5" ry="5" fill="#0f172a" />
+                  <circle cx="84.5" cy="72.5" r="1.6" fill="#ffffff" />
+                </g>
+                <g class="cat-eye">
+                  <ellipse cx="114" cy="75" rx="5.5" ry="6.5" fill="#38bdf8" />
+                  <ellipse cx="114" cy="75" rx="2.5" ry="5" fill="#0f172a" />
+                  <circle cx="112.5" cy="72.5" r="1.6" fill="#ffffff" />
+                </g>
+
+                <ellipse cx="77" cy="83" rx="4.5" ry="2.5" fill="#f472b6" opacity="0.45" />
+                <ellipse cx="123" cy="83" rx="4.5" ry="2.5" fill="#f472b6" opacity="0.45" />
+
+                <polygon points="97,81 103,81 100,84.5" fill="#f472b6" />
+                <path d="M93 86 Q96.5 90 100 85.5 Q103.5 90 107 86" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+
+                <line x1="56" y1="76" x2="72" y2="78" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" />
+                <line x1="55" y1="82" x2="72" y2="82" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" />
+
+                <line x1="144" y1="76" x2="128" y2="78" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" />
+                <line x1="145" y1="82" x2="128" y2="82" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" />
+
+                <ellipse cx="87" cy="144" rx="9" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                <ellipse cx="113" cy="144" rx="9" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+              </g>
+            </svg>
+          </div>
+          <span class="text-xs font-bold tracking-wider text-slate-300 group-hover:text-blue-300 transition">lushkaa</span>
+        </div>
+
+        <div id="folderRight" class="lg:col-span-4 scroll-fade-item"></div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM VITAE (CV) SECTION -->
+    <section id="cv" class="page-section max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center mb-8 sm:mb-10 scroll-fade-item">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-400/20 mb-3">Curriculum Vitae</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Resume &amp; <span class="text-blue-400">CV</span></h2>
+      </div>
+
+      <div id="cvContainer" class="rounded-2xl sm:rounded-3xl bg-[#0e1525] border border-white/10 p-5 sm:p-10 shadow-2xl space-y-6 sm:space-y-8 scroll-fade-item"></div>
+    </section>
+
+    <!-- TRANSISI TEKS RAKSASA PORTFOLIO KE BAGIAN TERANG -->
+    <div class="pt-6 sm:pt-8 pb-4 text-center overflow-hidden select-none scroll-fade-item">
+      <p class="text-4xl sm:text-7xl md:text-8xl font-black tracking-widest text-white/10 uppercase">PORTFOLIO</p>
+    </div>
+  </div>
+
+  <!-- BAGIAN TERANG: PORTFOLIO + CONTACT -->
+  <div class="topo-light text-slate-900">
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="page-section max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <div class="text-center mb-8 sm:mb-10 scroll-fade-item">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900">Portfolio</h2>
+        <p class="text-sm text-slate-500 mt-2">Pengalaman Project</p>
+      </div>
+
+      <div class="flex justify-center mb-10 sm:mb-12 scroll-fade-item">
+        <span class="px-6 py-2.5 rounded-xl text-sm font-bold bg-blue-600 text-white shadow">
+          &lt;/&gt; Projects
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div id="projectSlotLeft" class="lg:col-span-4 scroll-fade-item"></div>
+
+        <!-- Tengah: Floating Tech Stack Orbit Beranimasi -->
+        <div class="lg:col-span-4 relative flex flex-col items-center justify-center py-5 sm:py-6 px-2 select-none scroll-fade-item">
+          <div class="orbit-ring-pulse pointer-events-none absolute w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-dashed border-blue-400/40"></div>
+          <div class="pointer-events-none absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-blue-500/10 blur-xl"></div>
+
+          <span class="relative z-10 text-[10px] font-bold uppercase tracking-widest text-blue-600 bg-blue-50 border border-blue-200/80 px-3 py-1 rounded-full mb-3.5 sm:mb-4 shadow-sm">
+            Tech Orbit
+          </span>
+
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-[290px] sm:max-w-[320px]">
+            <!-- 1. PAWN (Bahasa Scripting SA-MP) -->
+            <div title="Pawn — Bahasa Scripting SA-MP" class="tech-float-1 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-md hover:border-blue-500 hover:shadow-blue-500/15 transition flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M12 3a3.2 3.2 0 0 0-3.2 3.2c0 1.24.7 2.31 1.73 2.84L9.2 14h5.6l-1.33-4.96A3.19 3.19 0 0 0 15.2 6.2 3.2 3.2 0 0 0 12 3zm-4 12.5h8l1 2.5H7l1-2.5zM6 19h12v2H6v-2z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-bold text-slate-800">Pawn <span class="text-[10px] font-semibold text-blue-600">SA-MP</span></span>
+            </div>
+
+            <!-- 2. VS CODE -->
+            <div title="Visual Studio Code" class="tech-float-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-900 text-white border border-slate-800 shadow-md hover:bg-blue-600 transition flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M17.5 2.5 9.8 9.6 5.2 6.1 3 7.4v9.2l2.2 1.3 4.6-3.5 7.7 7.1 3.5-1.7V4.2l-3.5-1.7zm0 4.6v9.8l-5.3-4.9 5.3-4.9z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold">VS Code</span>
+            </div>
+
+            <!-- 3. RDP (Remote Desktop Protocol) -->
+            <div title="RDP — Remote Desktop Protocol" class="tech-float-3 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-md hover:border-indigo-500 transition flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm4.8 4.5 2.7-2.2v1.5h3v1.4h-3v1.5l-2.7-2.2z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-bold text-slate-800">RDP <span class="text-[10px] font-medium text-slate-500">Remote Desktop</span></span>
+            </div>
+
+            <!-- 4. VOICE CHAT -->
+            <div title="Voice Chat In-Game" class="tech-float-4 px-3 sm:px-3.5 py-1.5 rounded-full bg-blue-600 text-white shadow-md shadow-blue-600/20 hover:bg-blue-500 transition flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold">Voice Chat</span>
+            </div>
+
+            <!-- 5. BOT UCP -->
+            <div title="Bot User Control Panel (UCP)" class="tech-float-5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-md hover:border-emerald-500 transition flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M11 2h2v3h4a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4V2zm-2 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM9 15.5h6V17H9v-1.5z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-bold text-slate-800">Bot UCP</span>
+            </div>
+
+            <!-- 6. ANTI-DDOS (Proteksi Jaringan & Server) -->
+            <div title="Anti-DDoS — Perlindungan Traffic & Server" class="tech-float-6 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-900 text-white border border-slate-800 shadow-md hover:border-cyan-400 transition flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M12 2 4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm-1 13.4-3-3 1.4-1.4 1.6 1.6 3.8-3.8 1.4 1.4-5.2 5.2z"/>
+                </svg>
+              </span>
+              <span class="text-xs font-bold">Anti-DDoS <span class="text-[10px] font-semibold text-cyan-300">Shield</span></span>
+            </div>
+          </div>
+
+          <p class="relative z-10 text-[11px] text-slate-400 mt-3.5 sm:mt-4 text-center">
+            Stack utama pengembangan server SA-MP &amp; sistem in-game
+          </p>
+        </div>
+
+        <div id="projectSlotRight" class="lg:col-span-4 scroll-fade-item"></div>
+      </div>
+
+      <div id="portfolioExtraGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8 empty:hidden scroll-fade-item"></div>
+    </section>
+
+    <!-- CONTACT & COMMENTS SECTION -->
+    <section id="contact" class="page-section max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-20 sm:pb-24">
+      <div class="text-center mb-10 sm:mb-14 scroll-fade-item">
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900">Hubungi Saya</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-5 space-y-6 sm:space-y-8">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5 scroll-fade-item">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900">Hubungi</h3>
+              <p class="text-xs text-slate-500 mt-1">Ada yang bisa didiskusikan atau kolaborasi? Langsung hubungi saja!</p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Find Me</p>
+                <span id="copyDiscordToast" class="text-[11px] font-semibold text-indigo-600 opacity-0 transition-opacity duration-300">Username Discord disalin!</span>
+              </div>
+              <div id="socialLinks" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <form id="messageForm" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 scroll-fade-item">
+            <h4 class="font-bold text-slate-900">Kirim Pesan</h4>
+            <input type="text" required placeholder="Nama Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="email" required placeholder="Email Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <textarea rows="4" required placeholder="Pesan Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
+              Kirim Pesan
+            </button>
+            <p id="messageStatus" class="text-xs text-emerald-600 font-medium hidden"></p>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <form id="commentForm" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 scroll-fade-item">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Tulis Komentar</h3>
+            <input id="commentName" type="text" required placeholder="Masukkan nama kamu" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <textarea id="commentText" rows="3" required placeholder="Tulis komentar kamu di sini..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label class="text-xs text-slate-500">
+                Foto Profil (optional)
+                <input id="commentAvatar" type="file" accept="image/*" class="block mt-1 text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100" />
+              </label>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
+                Kirim Komentar
+              </button>
+            </div>
+          </form>
+
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm scroll-fade-item">
+            <h3 id="commentCountTitle" class="text-base font-bold text-slate-900 mb-5">Komentar (0)</h3>
+            <div id="commentList" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL DETAIL PROJECT -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="modalTitle" class="text-lg sm:text-xl font-bold"></h3>
+        <button id="closeModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <img id="modalImg" src="" alt="" class="w-full h-48 sm:h-52 object-cover rounded-xl bg-slate-100" />
+      <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <ul id="modalHighlights" class="list-disc pl-5 text-xs text-slate-600 space-y-1"></ul>
+      <div id="modalTags" class="flex flex-wrap gap-2"></div>
+      <div class="pt-2 flex justify-end gap-2">
+        <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-500">GitHub</a>
+        <button id="closeModalBtn" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80";
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function attachFallback(imgEl) {
+      if (!imgEl) return;
+      imgEl.addEventListener("error", () => {
+        if (imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.src = FALLBACK_IMAGE;
+      });
+    }
+
+    const PORTFOLIO_DATA = {
+      heroBadge: "Sistem Informasi • Universitas Pamulang",
+      heroTitle: "WELCOME TO MY PORTFOLIO",
+      heroSubtitle: "Halo, saya Mhd Rafly — Mahasiswa Sistem Informasi Universitas Pamulang.",
+      heroBg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80",
+
+      name: "Mhd Rafly",
+      fullName: "Muhammad Rafly",
+      phone: "+62 85882407061",
+      email: "muhamadraflyy969@gmail.com",
+      location: "Jakarta, Indonesia",
+
+      profilePhoto: "https://raw.githubusercontent.com/Laureen00/tugas-/main/FullSizeRender.jpeg",
+      spiderSuitPhoto: "https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=800&q=80",
+
+      bio: "Halo, saya Mhd Rafly, biasa dipanggil Rafly. Saya mahasiswa Universitas Pamulang jurusan Sistem Informasi. Lulusan MA Nur Al Zahrah Depok yang aktif berorganisasi (OSIS, Pramuka, hingga ketua pelaksana acara sekolah) serta memiliki pengalaman di dunia IT sebagai Developer Server SAMP dan pelayanan operasional.",
+
+      education: [
+        {
+          title: "Universitas Pamulang (UNPAM)",
+          subtitle: "Sistem Informasi • S1",
+          period: "Sekarang",
+          icon: "🎓"
+        },
+        {
+          title: "MA Nur Al Zahrah",
+          subtitle: "Depok, Indonesia • Jurusan IPS",
+          period: "Lulusan MA",
+          icon: "🏫"
+        }
+      ],
+
+      experience: [
+        {
+          role: "Crew Store / Barista",
+          org: "PT. Midi Utama Indonesia Tbk — Medan, Indonesia",
+          period: "Agustus 2025 - Juli 2026",
+          badge: "Tetap",
+          details: [
+            "Memberikan pelayanan yang ramah dan membantu konsumen mencari produk yang dibutuhkan.",
+            "Melakukan penataan produk (display), pengecekan tanggal kedaluwarsa, dan stock opname secara berkala.",
+            "Menjaga kebersihan area toko serta menangani transaksi pembayaran dengan teliti dan akurat."
+          ]
+        },
+        {
+          role: "Crew",
+          org: "Five & Co — Jakarta, Indonesia",
+          period: "Agustus 2024 - November 2024",
+          badge: "Tetap",
+          details: [
+            "Menyambut dan melayani konsumen dengan baik serta memberikan rekomendasi menu.",
+            "Menyajikan makanan dan minuman kepada konsumen serta menjaga kebersihan lingkungan kerja."
+          ]
+        },
+        {
+          role: "Senior Developer",
+          org: "Developer Server SAMP — Jakarta, Indonesia",
+          period: "Agustus 2021 - Mei 2024",
+          badge: "Kontrak",
+          details: [
+            "Melakukan pemeliharaan server bersama beberapa divisi serta maintenance rutin untuk menjaga kestabilan server.",
+            "Melakukan update rutin agar server terhindar dari malware dan tetap dalam kondisi optimal.",
+            "Mengembangkan serta memperbarui fitur-fitur pada server."
+          ]
+        }
+      ],
+
+      projects: [
+        {
+          title: "Developer SAMP — Voice Chat Server Indonesia",
+          period: "Juli 2020 - Jan 2021",
+          desc: "Membuat server GTA San Andreas Multiplayer (SA-MP) yang menggunakan fitur voice chat pertama di Indonesia dan meningkatkan anggota komunitas SAMP Indonesia terbanyak pada tahun 2020–2021.",
+          highlights: [
+            "Implementasi fitur voice chat pertama di Indonesia pada server SAMP.",
+            "Meningkatkan jumlah anggota komunitas SAMP Indonesia terbanyak periode 2020–2021."
+          ],
+          image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+          tags: ["Pawn", "SAMP Server", "Voice Chat", "RDP"],
+          url: "https://github.com/Laureen"
+        },
+        {
+          title: "Sistem Textdraw 3D & Bot UCP In-Game",
+          period: "Juli 2020 - Jan 2021",
+          desc: "Pengembangan antarmuka Textdraw 3D pertama serta sistem bot User Control Panel (UCP) untuk proses register, login, dan logout yang terkoneksi langsung ke dalam game.",
+          highlights: [
+            "Membuat fitur Textdraw 3D pertama pada server.",
+            "Membangun sistem bot UCP untuk register, login, dan logout yang terhubung langsung ke in-game."
+          ],
+          image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+          tags: ["Pawn", "Bot UCP", "Textdraw 3D", "VS Code"],
+          url: "https://github.com/Laureen"
+        }
+      ],
+
+      skills: [
+        "Bekerja sama dengan tim",
+        "Kreatif",
+        "Pemecahan masalah (Problem Solving)",
+        "Mampu bekerja di bawah tekanan"
+      ],
+      toolsets: ["Visual Studio Code", "Pawn", "RDP", "Adobe Premiere Pro"],
+      languages: "Indonesian: Native proficiency (oral & written) | English: Passive proficiency (currently improving fluency)",
+
+      socials: [
+        {
+          key: "instagram",
+          label: "Instagram",
+          handle: "@raaflye",
+          url: "https://instagram.com/raaflye",
+          popupText: "Follow @raaflye ↗",
+          iconBg: "bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white",
+          hoverBorder: "hover:border-pink-400",
+          popupBg: "bg-pink-600 text-white",
+          svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`
+        },
+        {
+          key: "discord",
+          label: "Discord",
+          handle: "asfmine666",
+          url: "https://discord.com/users/",
+          copyValue: "asfmine666",
+          popupText: "Klik untuk salin ID 📋",
+          iconBg: "bg-[#5865F2] text-white",
+          hoverBorder: "hover:border-[#5865F2]",
+          popupBg: "bg-[#5865F2] text-white",
+          svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`
+        },
+        {
+          key: "github",
+          label: "GitHub",
+          handle: "github.com/Laureen",
+          url: "https://github.com/Laureen",
+          popupText: "Lihat Repo GitHub ↗",
+          iconBg: "bg-slate-900 text-white",
+          hoverBorder: "hover:border-slate-700",
+          popupBg: "bg-slate-900 text-white",
+          svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
+        },
+        {
+          key: "email",
+          label: "Email",
+          handle: "muhamadraflyy969@gmail.com",
+          url: "mailto:muhamadraflyy969@gmail.com",
+          popupText: "Kirim Email ✉️",
+          iconBg: "bg-red-500 text-white",
+          hoverBorder: "hover:border-red-400",
+          popupBg: "bg-red-600 text-white",
+          svg: `<svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>`
+        }
+      ],
+
+      initialComments: [
+        { name: "Rafly", date: "Dec 2, 2025", text: "Tes", avatar: "" }
+      ]
+    };
+
+    document.getElementById("heroBadge").textContent = PORTFOLIO_DATA.heroBadge;
+    document.getElementById("heroTitle").textContent = PORTFOLIO_DATA.heroTitle;
+    document.getElementById("heroSubtitle").textContent = PORTFOLIO_DATA.heroSubtitle;
+
+    const heroBgEl = document.getElementById("heroBg");
+    const profilePhotoEl = document.getElementById("profilePhoto");
+    const spiderSuitPhotoEl = document.getElementById("spiderSuitPhoto");
+
+    heroBgEl.src = PORTFOLIO_DATA.heroBg;
+    profilePhotoEl.src = PORTFOLIO_DATA.profilePhoto;
+    spiderSuitPhotoEl.src = PORTFOLIO_DATA.spiderSuitPhoto;
+
+    [heroBgEl, profilePhotoEl, spiderSuitPhotoEl].forEach(attachFallback);
+    document.getElementById("aboutName").textContent = PORTFOLIO_DATA.name;
+    document.getElementById("aboutBio").textContent = PORTFOLIO_DATA.bio;
+
+    const portraitBox = document.getElementById("portraitContainer");
+    const spiderReveal = document.getElementById("spiderReveal");
+
+    function updateSpiderCursor(clientX, clientY) {
+      const rect = portraitBox.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      spiderReveal.style.setProperty("--mx", `${x}px`);
+      spiderReveal.style.setProperty("--my", `${y}px`);
+      spiderReveal.style.setProperty("--r", "88px");
+      spiderReveal.style.opacity = "1";
+    }
+
+    portraitBox.addEventListener("mousemove", (e) => updateSpiderCursor(e.clientX, e.clientY));
+    portraitBox.addEventListener("mouseleave", () => {
+      spiderReveal.style.opacity = "0";
+      spiderReveal.style.setProperty("--r", "0px");
+    });
+    portraitBox.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) updateSpiderCursor(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    portraitBox.addEventListener("touchend", () => {
+      spiderReveal.style.opacity = "0";
+      spiderReveal.style.setProperty("--r", "0px");
+    });
+
+    document.getElementById("educationList").innerHTML = PORTFOLIO_DATA.education.map(edu => `
+      <div class="flex items-start justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-blue-500/15 flex items-center justify-center text-base sm:text-lg shrink-0">${edu.icon}</div>
+          <div class="min-w-0">
+            <h4 class="font-bold text-white text-sm sm:text-base">${escapeHtml(edu.title)}</h4>
+            <p class="text-xs text-slate-400">${escapeHtml(edu.subtitle)}</p>
+          </div>
+        </div>
+        <span class="text-xs text-blue-300 font-medium whitespace-nowrap shrink-0">${escapeHtml(edu.period)}</span>
+      </div>
+    `).join("");
+
+    document.getElementById("experienceList").innerHTML = PORTFOLIO_DATA.experience.map(exp => `
+      <div class="flex items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+        <div class="min-w-0">
+          <h4 class="font-semibold text-white text-sm">${escapeHtml(exp.role)}</h4>
+          <p class="text-xs text-slate-400">${escapeHtml(exp.org)}</p>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] bg-blue-500/15 text-blue-300">${escapeHtml(exp.badge)}</span>
+          <p class="text-[11px] text-slate-400 mt-1">${escapeHtml(exp.period)}</p>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("folderLeft").innerHTML = `
+      <a href="#portfolio" data-smooth-link class="folder-card block text-left w-full bg-[#161c2c] hover:bg-[#1c2438] border border-white/10 p-4 sm:p-5 group shadow-xl">
+        <div class="flex items-center justify-between text-slate-400 text-xs mb-3">
+          <span>Folder 01</span>
+          <span class="tracking-widest font-bold">•••</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 mb-4 pt-1">
+          ${PORTFOLIO_DATA.projects.map((it, i) => `
+            <img src="${it.image}" alt="${escapeHtml(it.title)}" class="folder-thumb folder-doc folder-doc-${i + 1} h-20 w-full object-cover rounded-lg border border-white/10" />
+          `).join("")}
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-2xl font-extrabold text-white">${PORTFOLIO_DATA.projects.length}</span>
+          <span class="text-sm font-semibold text-slate-300 group-hover:text-blue-400 transition">Projects &rarr;</span>
+        </div>
+      </a>
+    `;
+
+    document.getElementById("folderRight").innerHTML = `
+      <a href="#cv" data-smooth-link class="folder-card block text-left w-full bg-[#161c2c] hover:bg-[#1c2438] border border-white/10 p-4 sm:p-5 group shadow-xl">
+        <div class="flex items-center justify-between text-slate-400 text-xs mb-3">
+          <span>Folder 02</span>
+          <span class="tracking-widest font-bold">•••</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 mb-4 pt-1">
+          <div class="folder-doc folder-doc-1 h-20 w-full rounded-lg bg-gradient-to-br from-blue-600/30 to-slate-800 border border-white/10 p-2.5 flex flex-col justify-between">
+            <span class="text-base">📄</span>
+            <span class="text-[11px] font-semibold text-slate-200 leading-tight">Curriculum Vitae</span>
+          </div>
+          <div class="folder-doc folder-doc-2 h-20 w-full rounded-lg bg-gradient-to-br from-indigo-600/30 to-slate-800 border border-white/10 p-2.5 flex flex-col justify-between">
+            <span class="text-base">💼</span>
+            <span class="text-[11px] font-semibold text-slate-200 leading-tight">${PORTFOLIO_DATA.experience.length} Pengalaman</span>
+          </div>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <span class="text-2xl font-extrabold text-white">CV</span>
+          <span class="text-sm font-semibold text-slate-300 group-hover:text-blue-400 transition">Resume &amp; Skills &rarr;</span>
+        </div>
+      </a>
+    `;
+
+    document.getElementById("cvContainer").innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${escapeHtml(PORTFOLIO_DATA.fullName)}</h3>
+          <p class="text-sm text-blue-400 font-medium mt-1">Mahasiswa Sistem Informasi — Universitas Pamulang</p>
+        </div>
+        <div class="text-xs text-slate-300 space-y-1 sm:text-right">
+          <p>${escapeHtml(PORTFOLIO_DATA.location)}</p>
+          <p>${escapeHtml(PORTFOLIO_DATA.phone)}</p>
+          <p class="break-all">${escapeHtml(PORTFOLIO_DATA.email)}</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-blue-400">Ringkasan Profil</h4>
+        <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(PORTFOLIO_DATA.bio)}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-400">Pendidikan</h4>
+          ${PORTFOLIO_DATA.education.map(e => `
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+              <div class="flex justify-between gap-2">
+                <p class="font-bold text-white text-sm">${escapeHtml(e.title)}</p>
+                <span class="text-xs text-blue-300 shrink-0">${escapeHtml(e.period)}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${escapeHtml(e.subtitle)}</p>
+            </div>
+          `).join("")}
+
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-400 pt-2">Skills &amp; Toolset</h4>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${PORTFOLIO_DATA.skills.map(s => `<span class="px-2.5 py-1 rounded-lg text-xs bg-blue-500/15 text-blue-200">${escapeHtml(s)}</span>`).join("")}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${PORTFOLIO_DATA.toolsets.map(t => `<span class="px-2.5 py-1 rounded-lg text-xs bg-white/10 text-slate-200">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <p class="text-xs text-slate-400 pt-1">${escapeHtml(PORTFOLIO_DATA.languages)}</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-400">Pengalaman Kerja &amp; Project</h4>
+          ${PORTFOLIO_DATA.experience.map(ex => `
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+              <div class="flex justify-between gap-2">
+                <p class="font-bold text-white text-sm">${escapeHtml(ex.role)}</p>
+                <span class="text-[11px] text-blue-300 whitespace-nowrap shrink-0">${escapeHtml(ex.period)}</span>
+              </div>
+              <p class="text-xs text-slate-400">${escapeHtml(ex.org)}</p>
+              <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1">
+                ${ex.details.map(d => `<li>${escapeHtml(d)}</li>`).join("")}
+              </ul>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    function renderProjectCard(item, idx) {
+      return `
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+          <img src="${item.image}" alt="${escapeHtml(item.title)}" class="project-thumb w-full h-44 sm:h-48 object-cover bg-slate-100" />
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-[11px] font-semibold text-blue-600">${escapeHtml(item.period)}</span>
+              <h4 class="font-bold text-slate-900 text-base mt-1">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${escapeHtml(item.desc)}</p>
+            </div>
+            <button type="button" onclick="showItemDetail(${idx})" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition">
+              Details
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (PORTFOLIO_DATA.projects[0]) {
+      document.getElementById("projectSlotLeft").innerHTML = renderProjectCard(PORTFOLIO_DATA.projects[0], 0);
+    }
+    if (PORTFOLIO_DATA.projects[1]) {
+      document.getElementById("projectSlotRight").innerHTML = renderProjectCard(PORTFOLIO_DATA.projects[1], 1);
+    }
+    if (PORTFOLIO_DATA.projects.length > 2) {
+      document.getElementById("portfolioExtraGrid").innerHTML = PORTFOLIO_DATA.projects
+        .slice(2)
+        .map((item, i) => renderProjectCard(item, i + 2))
+        .join("");
+    }
+
+    document.querySelectorAll(".folder-thumb, .project-thumb").forEach(attachFallback);
+
+    const modal = document.getElementById("detailModal");
+    const modalImgEl = document.getElementById("modalImg");
+    attachFallback(modalImgEl);
+
+    function showItemDetail(idx) {
+      const item = PORTFOLIO_DATA.projects[idx];
+      if (!item) return;
+      document.getElementById("modalTitle").textContent = item.title;
+      modalImgEl.dataset.fallbackApplied = "";
+      modalImgEl.src = item.image;
+      document.getElementById("modalDesc").textContent = item.desc;
+      document.getElementById("modalHighlights").innerHTML = (item.highlights || []).map(h => `<li>${escapeHtml(h)}</li>`).join("");
+      document.getElementById("modalLink").href = item.url || "#";
+      document.getElementById("modalTags").innerHTML = (item.tags || []).map(t =>
+        `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600">${escapeHtml(t)}</span>`
+      ).join("");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function hideModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    document.getElementById("closeModal").addEventListener("click", hideModal);
+    document.getElementById("closeModalBtn").addEventListener("click", hideModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) hideModal(); });
+
+    document.getElementById("socialLinks").innerHTML = PORTFOLIO_DATA.socials.map(s => {
+      const isDiscord = Boolean(s.copyValue);
+      return `
+        <a
+          href="${s.url}"
+          ${isDiscord ? `data-copy-discord="${escapeHtml(s.copyValue)}"` : `target="_blank" rel="noopener noreferrer"`}
+          class="social-card flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-white ${s.hoverBorder}"
+        >
+          <span class="social-popup absolute -top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-md ${s.popupBg}">
+            ${escapeHtml(s.popupText)}
+          </span>
+
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="social-icon-box w-9 h-9 rounded-xl ${s.iconBg} flex items-center justify-center shrink-0 shadow-sm">
+              ${s.svg}
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900">${escapeHtml(s.label)}</p>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(s.handle)}</p>
+            </div>
+          </div>
+
+          <span class="text-xs font-bold text-slate-400 shrink-0">&rarr;</span>
+        </a>
+      `;
+    }).join("");
+
+    document.querySelectorAll("[data-copy-discord]").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const username = el.getAttribute("data-copy-discord");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(username).catch(() => {});
+        }
+        const toast = document.getElementById("copyDiscordToast");
+        toast.textContent = `Disalin: ${username}`;
+        toast.classList.remove("opacity-0");
+        setTimeout(() => toast.classList.add("opacity-0"), 2200);
+      });
+    });
+
+    document.getElementById("messageForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("messageStatus");
+      status.textContent = "Pesan terkirim! Terima kasih sudah menghubungi Mhd Rafly.";
+      status.classList.remove("hidden");
+      e.target.reset();
+    });
+
+    const STORAGE_KEY = "rafly_porto_comments_v2";
+    function getComments() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(PORTFOLIO_DATA.initialComments));
+      } catch (_) {}
+      return PORTFOLIO_DATA.initialComments;
+    }
+
+    function renderComments() {
+      const comments = getComments();
+      document.getElementById("commentCountTitle").textContent = `Komentar (${comments.length})`;
+      document.getElementById("commentList").innerHTML = comments.map(c => {
+        const safeName = escapeHtml(c.name || "Anonim");
+        const safeText = escapeHtml(c.text || "");
+        const safeDate = escapeHtml(c.date || "");
+        const initial = safeName.charAt(0).toUpperCase() || "?";
+        const avatarHtml = c.avatar
+          ? `<img src="${c.avatar}" alt="${safeName}" class="w-9 h-9 rounded-full object-cover shrink-0" />`
+          : `<div class="w-9 h-9 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>`;
+        return `
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            ${avatarHtml}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-slate-900 truncate">${safeName}</p>
+                <span class="text-[11px] text-slate-400 whitespace-nowrap">${safeDate}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1 break-words">${safeText}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("commentName").value.trim();
+      const text = document.getElementById("commentText").value.trim();
+      const fileInput = document.getElementById("commentAvatar");
+      if (!name || !text) return;
+
+      const dateStr = new Date().toLocaleDateString("en-US", {
+        month: "short", day: "numeric", year: "numeric"
+      });
+
+      const saveComment = (avatarDataUrl = "") => {
+        const updated = [{ name, text, date: dateStr, avatar: avatarDataUrl }, ...getComments()];
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch (_) {}
+        renderComments();
+        e.target.reset();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => saveComment(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveComment();
+      }
+    });
+
+    renderComments();
+
+    const mascot = document.getElementById("navMascot");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const pageSections = document.querySelectorAll(".page-section");
+    let isManualScrolling = false;
+
+    function moveMascot(activeLink) {
+      if (!activeLink) return;
+      navLinks.forEach(l => {
+        l.className = "nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all duration-300";
+      });
+      activeLink.className = "nav-link px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-semibold bg-blue-600 text-white shadow-md shadow-blue-600/30 whitespace-nowrap transition-all duration-300";
+      const offset = activeLink.offsetLeft + (activeLink.offsetWidth / 2) - (mascot.offsetWidth / 2);
+      mascot.style.left = `${offset}px`;
+    }
+
+    function smoothNavigateTo(targetId) {
+      const targetEl = document.getElementById(targetId);
+      if (!targetEl) return;
+
+      const matchingNav = document.querySelector(`.nav-link[data-nav="${targetId}"]`);
+      if (matchingNav) moveMascot(matchingNav);
+
+      pageSections.forEach(sec => {
+        sec.classList.remove("section-entering", "section-faded-out");
+        if (sec.id !== targetId) {
+          sec.classList.add("section-faded-out");
+        }
+      });
+
+      isManualScrolling = true;
+      const startY = window.scrollY;
+      const targetY = targetEl.getBoundingClientRect().top + window.scrollY - 20;
+      const distance = targetY - startY;
+      const duration = 720;
+      let startTime = null;
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function step(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          pageSections.forEach(sec => sec.classList.remove("section-faded-out"));
+          targetEl.classList.add("section-entering");
+          targetEl.querySelectorAll(".scroll-fade-item").forEach(item => {
+            item.classList.remove("out-view-top");
+            item.classList.add("in-view");
+          });
+          setTimeout(() => {
+            targetEl.classList.remove("section-entering");
+            isManualScrolling = false;
+          }, 650);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute("data-nav");
+        smoothNavigateTo(targetId);
+      });
+    });
+
+    document.querySelectorAll("[data-smooth-link]").forEach(anchor => {
+      anchor.addEventListener("click", (e) => {
+        e.preventDefault();
+        const href = anchor.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          smoothNavigateTo(href.slice(1));
+        }
+      });
+    });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      if (isManualScrolling) return;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("section-faded-out");
+          const navItem = document.querySelector(`.nav-link[data-nav="${entry.target.id}"]`);
+          if (navItem) moveMascot(navItem);
+        } else {
+          entry.target.classList.add("section-faded-out");
+        }
+      });
+    }, { rootMargin: "-15% 0px -20% 0px", threshold: 0.05 });
+
+    pageSections.forEach(sec => sectionObserver.observe(sec));
+
+    const elementFadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          entry.target.classList.remove("out-view-top");
+        } else {
+          entry.target.classList.remove("in-view");
+          if (entry.boundingClientRect.top < 0) {
+            entry.target.classList.add("out-view-top");
+          } else {
+            entry.target.classList.remove("out-view-top");
+          }
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    document.querySelectorAll(".scroll-fade-item").forEach(el => elementFadeObserver.observe(el));
+
+    window.addEventListener("load", () => {
+      moveMascot(navLinks[0]);
+      pageSections.forEach(sec => sec.classList.remove("section-faded-out"));
+      document.querySelectorAll("#home .scroll-fade-item").forEach(el => el.classList.add("in-view"));
+    });
+    window.addEventListener("resize", () => {
+      const currentActive = document.querySelector(".nav-link.bg-blue-600") || navLinks[0];
+      moveMascot(currentActive);
+    });
+  </script>
+</body>
+</html>
